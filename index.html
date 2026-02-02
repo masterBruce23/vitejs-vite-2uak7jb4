@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer">
+
+  <title>Florida Trivia — DA CRIB Edition</title>
+
+  <!-- ✅ your CSS file -->
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Top bar -->
+    <section class="panel toolbar">
+      <div class="toolbar-group">
+        <label for="regionSelect" style="color:var(--textDim); font-weight:700;">Region:</label>
+        <select id="regionSelect" class="select" aria-label="Select region">
+          <option value="south">South Florida</option>
+          <option value="central">Central Florida</option>
+          <option value="north">North Florida</option>
+        </select>
+      </div>
+      <div id="regionCounts" style="color:var(--textDim); font-weight:800;"></div>
+
+    <div class="toolbar-group">
+  <label for="catSelect" style="color:var(--textDim); font-weight:700;">Category:</label>
+  <select id="catSelect" class="select" aria-label="Select category">
+    <option value="all" selected>All</option>
+  </select>
+
+  <label for="roundSelect" style="color:var(--textDim); font-weight:700;">Questions:</label>
+  <select id="roundSelect" class="select" aria-label="Select round size">
+    <option value="10" selected>10</option>
+    <option value="20">20</option>
+    <option value="30">30</option>
+  </select>
+</div>
+
+      
+
+      <h1 class="title">🌴 FLORIDA TRIVIA — DA CRIB 🌴</h1>
+
+      <div class="toolbar-group">
+        <button id="toggleLB" class="btn alt" type="button">Hide Leaderboard</button>
+        <button id="clearLB" class="btn alt" type="button">Clear Scores</button>
+        <button id="soundToggle" class="btn alt" type="button">🔊 Sound: ON</button>
+        <button id="dailyBtn" class="btn primary" type="button">👑 Daily</button>
+
+<select id="soundPackSelect" class="select" aria-label="Select sound pack">
+  <option value="classic" selected>Classic</option>
+  <option value="arcade">Arcade</option>
+  <option value="bit8">8-Bit</option>
+  <option value="miami">Miami Club</option>
+</select>
+
+
+
+
+      </div>
+    </section>
+
+    <!-- App grid -->
+    <div id="appGrid" class="app-grid with-lb">
+      <!-- Left column: Game -->
+      <div class="game-col" style="display:flex; flex-direction:column; gap:12px;">
+        <!-- Sticky stats -->
+        <section class="panel stats" aria-label="Game stats">
+          <div class="stat">
+            <div class="timer-circle" id="timerCircle"><div class="timer-inner" id="timer">15</div></div>
+            <div class="label">TIME</div>
+          </div>
+          <div class="stat">
+            <div class="big" id="score">0</div>
+            <div class="label">SCORE</div>
+          </div>
+          <div class="stat">
+            <div class="big" id="level">🏖️ TOURIST</div>
+            <div class="label">LEVEL</div>
+          </div>
+          <div class="stat">
+            <div class="progress-wrap">
+              <div class="big" id="progress">—/—</div>
+              <div class="progressbar"><div class="progressfill" id="progressFill"></div></div>
+            </div>
+            <div class="label">PROGRESS</div>
+          </div>
+        </section>
+
+        <!-- Quiz card -->
+        <section class="quiz-card">
+          <div class="category" id="category">—</div>
+          <h2 class="question" id="question">Press START to play.</h2>
+          <div id="metaRow" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:10px 0;">
+            <div id="customBadge" style="display:none; padding:6px 10px; border-radius:999px; border:1px solid var(--border); background:#0b1322; font-weight:900;">
+  🧩 Custom
+</div>
+
+<div id="dailyBadge" style="display:none; padding:6px 10px; border-radius:999px; border:1px solid var(--border); background:#0b1322; font-weight:900;">
+  👑 Daily Crown Ready • Streak: <span id="dailyStreakText">0</span>
+</div>
+  <div id="questBox" style="display:none; padding:6px 10px; border-radius:999px; border:1px solid var(--border); background:#0b1322; font-weight:900;">🎯 Quest</div>
+  <div id="xpBox" style="padding:6px 10px; border-radius:999px; border:1px solid var(--border); background:#0b1322; font-weight:900;">⚡ XP: <span id="xpTotal">0</span> • Lv <span id="xpLevel">1</span></div>
+  <div id="rivalBox" style="display:none; padding:6px 10px; border-radius:999px; border:1px solid var(--border); background:#0b1322; font-weight:900;">😤 Rival</div>
+</div>
+
+<div id="achievementToast" style="display:none; margin:10px auto 0; text-align:center; font-weight:900; color:var(--textHi);">
+  🏅 Achievement Unlocked!
+</div>
+
+          <div class="choices" id="choices"></div>
+          <div class="explain" id="explain" aria-live="polite"></div>
+          <div id="savePanel" style="display:none; margin-top:12px; text-align:center;">
+  <input id="nameInput" class="select" placeholder="Name (max 24)" maxlength="24" style="max-width:260px; width:100%; margin:0 auto 10px; display:block;">
+  <button id="saveBtn" class="btn primary" type="button">💾 Save Score</button>
+  <button id="skipSaveBtn" class="btn alt" type="button">Skip</button>
+  <button id="shareBtn" class="btn" type="button" style="margin-top:10px;">📋 Copy Brag Text</button>
+<div id="shareToast" style="display:none; margin-top:8px; color:var(--textHi); font-weight:800;">Copied ✅</div>
+
+</div>
+
+
+          <div id="startWrap" style="margin-top:14px; text-align:center;">
+            <button id="startBtn" class="btn primary" type="button">▶️ START</button>
+          </div>
+        </section>
+
+        <!-- Actions -->
+        <section class="panel" style="padding:10px;">
+          <div class="actions">
+            <button id="nextBtn" class="btn" type="button" style="display:none;">➡️ NEXT</button>
+            <button id="skipBtn" class="btn alt" type="button">⏭️ SKIP</button>
+            <button id="restartBtn" class="btn" type="button" style="display:none;">🔄 PLAY AGAIN</button>
+            <button id="reviewBtn" class="btn alt" type="button" style="display:none;">📚 REVIEW MISSED</button>
+
+          </div>
+        </section>
+      </div>
+
+      <!-- Right column: Leaderboard -->
+      <aside id="leaderboardPanel" class="panel aside" aria-label="Leaderboard">
+        <div class="lb-header">
+          <h3 class="lb-title" id="lbTitle">🏆 Leaderboard — SOUTH</h3>
+          <span style="color:var(--textDim); font-size:12px;">Top 10</span>
+        </div>
+        <ol id="leaderboardList" class="lb"></ol>
+        <p id="leaderboardEmpty" class="lb-empty" style="display:none;">No scores yet — be the first!</p>
+      </aside>
+            
+
+    </div>
+  </div>
+
+  <!-- Floating mini-timer bubble -->
+  <button id="miniTimer" aria-hidden="true" tabindex="-1">15</button>
+  <div id="confettiLayer"></div>
+
+  <!-- ✅ your JS file -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+
+  :root{
+    --bg:#0f172a;
+    --panel:#111827;
+    --border:rgba(55, 22, 22, 0.1);
+    --text:#e5e7eb;
+    --brand:#f59e0b;
+    --good:#22c55e;
+    --bad:#ef4444;
+  }
+  body{
+    margin:0;
+    font-family:system-ui, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    padding:20px;
+  }
+  h1{
+    text-align:center;
+    color:var(--brand);
+  }
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:16px;
+    max-width:900px;
+    margin:20px auto;
+  }
+  input, select, textarea{
+    width:100%;
+    padding:8px;
+    margin-top:6px;
+    border-radius:6px;
+    border:1px solid var(--border);
+    background:#0b1322;
+    color:var(--text);
+  }
+  textarea{ min-height:70px; resize:vertical; }
+  .row{ margin-bottom:14px; }
+  .btn{
+    padding:10px 14px;
+    border-radius:8px;
+    border:none;
+    font-weight:bold;
+    cursor:pointer;
+    margin-right:8px;
+  }
+  .primary{ background:var(--brand); color:black; }
+  .good{ background:var(--good); color:black; }
+  .bad{ background:var(--bad); color:white; }
+  .info{ background:#2563eb; color:white; }
+  #toast{
+    margin-top:12px;
+    font-weight:bold;
+  }

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Florida Trivia — Admin</title>
+
+  <link rel="stylesheet" href="./src/styles/admin.css" />
+</head>
+<body>
+
+  <h1>🛠 Florida Trivia Admin</h1>
+
+  <div class="panel">
+  
+    <div class="row">
+      <label>Region</label>
+      <select id="authorRegion">
+        <option value="south">South</option>
+        <option value="central">Central</option>
+        <option value="north">North</option>
+      </select>
+    </div>
+  
+    <div class="row">
+      <label>Category</label>
+      <select id="authorCat"></select>
+    </div>
+  
+    <div class="row">
+      <label>Question</label>
+      <textarea id="authorQ"></textarea>
+    </div>
+  
+    <div class="row">
+      <label>Choice A</label><input id="a0">
+      <label>Choice B</label><input id="a1">
+      <label>Choice C</label><input id="a2">
+      <label>Choice D</label><input id="a3">
+    </div>
+  
+    <div class="row">
+      <label>Correct Answer</label>
+      <select id="authorCorrect">
+        <option value="0">A</option>
+        <option value="1">B</option>
+        <option value="2">C</option>
+        <option value="3">D</option>
+      </select>
+    </div>
+  
+    <div class="row">
+      <label>Explanation</label>
+      <textarea id="authorExp"></textarea>
+    </div>
+  
+    <button class="btn primary" id="addBtn">Add Question</button>
+    <button class="btn good" id="exportBtn">Export JSON</button>
+    <button class="btn info" id="importBtn">Import JSON</button>
+    <input type="file" id="importFile" accept="application/json" style="display:none">
+  
+    <div id="toast"></div>
+  </div>
+  <script type="module" src="./src/admin.js"></script>
+</body>
+</html>
